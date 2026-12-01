@@ -1,4 +1,5 @@
 # Methods for Sustainable Programming (DA214A): my exercise repo
+Name: Keylie Seth
 
 My repo for the modules *Test-Driven Development* and *Sustainable Programming*. It started as a copy of the course
 template; this README is mine to change.
