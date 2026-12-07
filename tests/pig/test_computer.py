@@ -63,7 +63,6 @@ def test_limit_can_be_choosen():
     assert strategy.limit == 10
 
 
-@pytest.mark.xfail(strict=True, reason="HoldAt does not decide yet")
 def test_holds_when_holding_wins_the_game(game):
     strategy = HoldAt(20)
 
