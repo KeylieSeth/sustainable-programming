@@ -67,3 +67,13 @@ def test_play_turn_rolls_until_the_limit_then_holds(game, fake_die):
 
     assert game.scores["Ada"] == 22
     assert game.player == "Bo"
+
+
+@pytest.mark.xfail(strict=True, reason="play_turn does not stop on a 1 yet")
+def test_end_turn_on_a_1_and_give_a_score_of_0(game, fake_die):
+    game.die = fake_die(5, 1)
+
+    play_turn(game, HoldAt(20))
+
+    assert game.scores["Ada"] == 0
+    assert game.player == "Bo"
