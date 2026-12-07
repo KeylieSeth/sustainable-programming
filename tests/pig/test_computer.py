@@ -29,17 +29,8 @@ def game():
     return PigGame(["Ada", "Bo"])
 
 
-@pytest.mark.parametrize("turn_total, expected", [(0, True), (20, False)])
-def test_hold_at_20_rolls_below_limit_and_holds_at_limit(game, turn_total, expected):
-    strategy = HoldAt(20)
-
-    game.turn_total = turn_total
-
-    assert strategy.wants_to_roll(game) == expected
-
-
-@pytest.mark.parametrize("turn_total, expected", [(19, True), (25, False)])
-def test_hold_at_20_rolls_at_19_and_holds_at_25(game, turn_total, expected):
+@pytest.mark.parametrize("turn_total, expected", [(0, True), (19, True), (20, False), (25, False)])
+def test_hold_at_20_rolls_below_limit_and_holds_at_or_above(game, turn_total, expected):
     strategy = HoldAt(20)
 
     game.turn_total = turn_total
