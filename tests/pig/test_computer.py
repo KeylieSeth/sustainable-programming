@@ -50,19 +50,11 @@ def test_limit_can_be_choosen():
     assert strategy.limit == 10
 
 
-def test_holds_when_holding_wins_the_game(game):
+@pytest.mark.parametrize("turn_total, expected", [(5, False), (4, True)])
+def test_holds_when_winning_but_rolls_when_one_short(game, turn_total, expected):
     strategy = HoldAt(20)
 
     game.scores[game.player] = 95
-    game.turn_total = 5
+    game.turn_total = turn_total
 
-    assert not strategy.wants_to_roll(game)
-
-
-def test_rolls_when_holding_is_one_short_of_winning(game):
-    strategy = HoldAt(20)
-
-    game.scores[game.player] = 95
-    game.turn_total = 4
-
-    assert strategy.wants_to_roll(game)
+    assert strategy.wants_to_roll(game) == expected
