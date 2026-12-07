@@ -15,7 +15,7 @@
 #   [X] 9. stops on a 1: dice 5, 1 give a score of 0, and it is Bo's turn
 #   [X] 10. returns the values it rolled: dice 6, 6, 6, 4 return [6, 6, 6, 4]
 #   [X] 11. can win the game: score 95, a 6, and Ada has won
-#   [ ] 12. two computer players play a whole game to the end
+#   [X] 12. two computer players play a whole game to the end
 
 import pytest
 
@@ -93,3 +93,19 @@ def test_can_win_the_game(game, fake_die):
     play_turn(game, HoldAt(20))
 
     assert game.winner == "Ada"
+
+
+def test_two_computer_players_play_a_whole_game_to_the_end():
+    game = PigGame(["Ada", "Bo"])
+
+    strategy_ada = HoldAt(20)
+    strategy_bo = HoldAt(20)
+
+    while not game.is_over():
+        if game.player == "Ada":
+            play_turn(game, strategy_ada)
+        else:
+            play_turn(game, strategy_bo)
+
+    assert game.is_over()
+    assert game.winner in ["Ada", "Bo"]
