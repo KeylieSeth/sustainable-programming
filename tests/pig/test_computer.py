@@ -19,7 +19,7 @@
 
 import pytest
 
-from pig.computer import HoldAt
+from pig.computer import HoldAt, play_turn
 from pig.game import PigGame
 
 
@@ -58,3 +58,13 @@ def test_holds_when_winning_but_rolls_when_one_short(game, turn_total, expected)
     game.turn_total = turn_total
 
     assert strategy.wants_to_roll(game) == expected
+
+
+@pytest.mark.xfail(strict=True, reason="play_turn does not play yet")
+def test_play_turn_rolls_until_the_limit_then_holds(game, fake_die):
+    game.die = fake_die(6, 6, 6, 4)
+
+    play_turn(game, HoldAt(20))
+
+    assert game.scores["Ada"] == 22
+    assert game.player == "Bo"
