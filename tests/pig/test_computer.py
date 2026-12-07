@@ -11,7 +11,7 @@
 #   [X] 7. rolls when holding is one short of winning: score 95, turn total 4
 
 # play_turn
-#   [ ] 8. rolls until the strategy holds, then holds: dice 6, 6, 6, 4 give 22, and it is Bo's turn
+#   [X] 8. rolls until the strategy holds, then holds: dice 6, 6, 6, 4 give 22, and it is Bo's turn
 #   [ ] 9. stops on a 1: dice 5, 1 give a score of 0, and it is Bo's turn
 #   [ ] 10. returns the values it rolled: dice 6, 6, 6, 4 return [6, 6, 6, 4]
 #   [ ] 11. can win the game: score 95, a 6, and Ada has won
@@ -60,7 +60,6 @@ def test_holds_when_winning_but_rolls_when_one_short(game, turn_total, expected)
     assert strategy.wants_to_roll(game) == expected
 
 
-@pytest.mark.xfail(strict=True, reason="play_turn does not play yet")
 def test_play_turn_rolls_until_the_limit_then_holds(game, fake_die):
     game.die = fake_die(6, 6, 6, 4)
 
