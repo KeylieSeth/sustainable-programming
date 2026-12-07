@@ -20,12 +20,15 @@ class HoldAt:
 
 
 def play_turn(game, strategy):
+    rolls = []
     current = game.player
 
     while strategy.wants_to_roll(game):
-        game.roll()
+        rolls.append(game.roll())
         if game.player != current:
             break
 
     if game.player == current:
         game.hold()
+
+    return rolls
