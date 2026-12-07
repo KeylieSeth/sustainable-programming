@@ -57,10 +57,16 @@ Which helped you, which got in your way, and which would you keep in your next p
 <!-- Writing tests: what to test, arrange-act-assert, fixtures, parametrize, coverage and what it does not show. -->
 
 ### What I did
+- Created a [test_game.py](../clean-code/tests/pig/test_game.py) file with tests for the pig game using arrange-act-assert, fixtures and parametrization
+- Used coverage to make sure that all lines and branches in the Pig game were tested, achieving 100% coverage.
+- Found a bug even though the coverage report showed 100%. 
+- Fixed the bug by writing a new test [test_a_score_exactly_at_the_goal_wins](../clean-code/tests/pig/test_game.py) and changing the comparison operator in the [hold() function](../clean-code/src/pig/game.py) from > to >= so that the new test passed.
 
 ### An open question
+Why did the tests show 100% coverage when there was still a bug in the system?
 
 ### What I think now
+Each test checks a specific behaviour of the original code. I would say that finding potential bugs requires testing different possible outcomes and edge cases. Coverage only tells us whether a line of code or a branch has been executed. It does not tell us whether the code behaves correctly. A test can only verify that the actual behaviour matches the expected behaviour defined in that specific test. Therefore, we need to look at the code from different angles and consider situations that might reveal unexpected behaviour.
 
 ## 4 TDD
 
