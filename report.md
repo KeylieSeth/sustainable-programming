@@ -73,10 +73,24 @@ Each test checks a specific behaviour of the original code. I would say that fin
 <!-- Test-driven development: red, green, refactor, and what it did to your code and the way you worked. -->
 
 ### What I did
+- Created a [FakeDie class](../clean-code/tests/pig/conftest.py) as a fixture for the tests to use
+- Created tests and skeleton implementations for HoldAt and play_turn in [/src/pig/computer.py](../clean-code/src/pig/computer.py)
+- Wrote tests first, marked them as XFAIL when expected to fail, and committed them as RED
+- Implemented the code needed to make the tests pass and committed the changes as GREEN
+- Refactored the tests using parametrization (for example commit [`db39908`](https://github.com/KeylieSeth/sustainable-programming/commit/db39908))
+- Added type hints and docstrings to computer.py in commit [`ff316c8`](https://github.com/KeylieSeth/sustainable-programming/commit/ff316c8)
 
 ### An open question
+Is it a good idea to write tests for every possible scenario, or should testing be limited to realistic and likely scenarios?
 
 ### What I think now
+I think TDD is useful because it encourages you to think about what can go wrong before implementing the code, potentially preventing bugs from being overlooked.
+
+Compared to Exercise 4, I did not notice any bugs in the final implementation of Exercise 5, while a bug was discovered during Exercise 4.
+
+TDD can feel slower because you spend time thinking about potential problems and writing tests before implementing the functionality. When writing the code first, you can implement the functionality and then use tests to identify problems. With TDD, you need to consider potential problems beforehand, including scenarios that might not occur during normal execution.
+
+I also think that testing every possible scenario is not always necessary. It is important to focus on realistic scenarios, edge cases and situations where something could go wrong. I would say that it is important to find a balance between sufficient test coverage and spending too much time on unlikely scenarios when working with test driven development.
 
 ## 5 Code that is hard to test
 
