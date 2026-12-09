@@ -40,13 +40,12 @@ How a Python project is set up in the course, and the tools that keep it in orde
 Which helped you, which got in your way, and which would you keep in your next project?
 -->
 
+### What I did
 - Using uv and poe to run project commands.
 - Working with ruff for code quality and formatting.
 - Running tests and checking test coverage with pytest.
 - Writing documentation using Markdown.
 - Creating class diagrams and flowcharts using Mermaid.
-
-### What I did
 
 ### An open question
 
