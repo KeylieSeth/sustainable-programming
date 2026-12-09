@@ -99,10 +99,23 @@ characterisation tests, seams, test doubles and monkeypatch.
 -->
 
 ### What I did
+- Used monkeypatch and capsys to observe original behaviour in [/tests/pig_cli/test_characterisation.py](../clean-code/tests/pig_cli/test_characterisation.py)
+- Wrote characterisation tests before refactoring in commit [`b7f3ae2`](https://github.com/KeylieSeth/sustainable-programming/commit/b7f3ae2)
+- Extracted decisions into their own functions ([`e989b5e`](https://github.com/KeylieSeth/sustainable-programming/commit/e989b5e)) and removed the global scores ([`b85328f`](https://github.com/KeylieSeth/sustainable-programming/commit/b85328f))
+- Used dependency injection to pass roll, ask and say into `human_turn()`, `computer_turn()` and `play()` in [/src/pig_cli/play.py](../clean-code/src/pig_cli/play.py)
+- Tested the decisions and turns using stand-ins, without monkeypatch or capsys in [/tests/pig_cli/test_play.py](../clean-code/tests/pig_cli/test_play.py)
 
 ### An open question
+If unit tests cover the individual functions and their logic, what is the purpose of keeping characterisation tests after refactoring?
 
 ### What I think now
+Code that was not written to be tested can be hard to test because it often contains hardcoded dependencies, such as input(), print() and random values, that cannot easily be changed to satisfy different testing scenarios.
+
+Characterisation tests are useful for testing the program as a whole and documenting its existing behaviour, while unit tests focus on testing individual functions to make sure they behave as intended.
+
+This exercise gave me insight into how different testing methods and techniques can be combined to improve the testability of code. For example, characterisation tests can first be used to capture the program's existing behaviour. Then seams and dependency injection can be introduced to make dependencies easier to control. Finally, the unit tests can be used to test individual functions in an isolated environment.
+
+One could argue that characterisation tests are unnecessary when unit tests cover each of the individual functions. I would disagree, since characterisation tests can observe how different parts of the program work together, thereby providing a broader perspective and helping protect the overall behaviour of the program. This is useful during refactoring, since they help detect unintended changes in behaviour. Both types of tests therefore serve different but complementary purposes.
 
 ## 6 Clean code
 
