@@ -6,6 +6,8 @@ It works, and it has tests. It was also written in a hurry, the night before the
 EXTRA_PROSCIUTTO_BUFALA = 25
 EXTRA_INGREDIENTS = 10
 
+DISCOUNT_PERCENTAGE = 0.1
+
 
 def receipt(order, student, delivery):
     """Return the receipt for an order, as text."""
@@ -35,7 +37,7 @@ def receipt(order, student, delivery):
 
     # 10 % off for students
     if student and discounted_total > 0:
-        discount = discounted_total * 0.1
+        discount = discounted_total * DISCOUNT_PERCENTAGE
         receipt_lines.append("Student discount".ljust(28) + f"{-discount:8.2f}")
         discounted_total -= discount
 
