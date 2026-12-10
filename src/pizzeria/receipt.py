@@ -8,7 +8,7 @@ def receipt(order, student, delivery):
     """Return the receipt for an order, as text."""
     receipt_lines = []
     subtotal = 0
-    # order is a list of (pizza, size, extras)
+
     for pizza, size, extras in order:
         pizza_price = price_for_one_pizza(pizza, size)
         extras_price = 0
