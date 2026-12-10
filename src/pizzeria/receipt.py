@@ -3,6 +3,9 @@
 It works, and it has tests. It was also written in a hurry, the night before the opening.
 """
 
+EXTRA_PROSCIUTTO_BUFALA = 25
+EXTRA_INGREDIENTS = 10
+
 
 def receipt(order, student, delivery):
     """Return the receipt for an order, as text."""
@@ -14,9 +17,9 @@ def receipt(order, student, delivery):
         extras_price = 0
         for extra in extras:
             if extra == "prosciutto" or extra == "bufala":
-                extras_price += 25
+                extras_price += EXTRA_PROSCIUTTO_BUFALA
             else:
-                extras_price += 10
+                extras_price += EXTRA_INGREDIENTS
         if size == "family":
             extras_price = extras_price * 2
         receipt_lines.append(
