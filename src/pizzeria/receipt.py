@@ -16,6 +16,11 @@ VAT_RATE = 0.12
 SMALL_PIZZA_PRICE_FACTOR = 0.8
 
 
+def line(text, amount):
+    """Return a line of the receipt: the text, then the amount, right-aligned."""
+    return text.ljust(28) + f"{amount:8.2f}"
+
+
 def receipt(order, student, delivery):
     """Return the receipt for an order, as text."""
     receipt_lines = []
@@ -31,33 +36,31 @@ def receipt(order, student, delivery):
                 extras_price += EXTRA_INGREDIENTS
         if size == "family":
             extras_price = extras_price * 2
-        receipt_lines.append(
-            (size.capitalize() + " " + pizza).ljust(28) + f"{pizza_price + extras_price:8.2f}"
-        )
+        receipt_lines.append(line(size.capitalize() + " " + pizza, pizza_price + extras_price))
         if len(extras) > 0:
             receipt_lines.append("  + " + ", ".join(extras))
         subtotal += pizza_price + extras_price
 
     receipt_lines.append("-" * 36)
-    receipt_lines.append("Subtotal".ljust(28) + f"{subtotal:8.2f}")
+    receipt_lines.append(line("Subtotal", subtotal))
     discounted_total = subtotal
 
     # 10 % off for students
     if student and discounted_total > 0:
         discount = discounted_total * DISCOUNT_PERCENTAGE
-        receipt_lines.append("Student discount".ljust(28) + f"{-discount:8.2f}")
+        receipt_lines.append(line("Student discount", -discount))
         discounted_total -= discount
 
     total = discounted_total
     if delivery:
         if total >= FREE_DELIVERY_FROM:
-            receipt_lines.append("Delivery".ljust(28) + f"{0:8.2f}")
+            receipt_lines.append(line("Delivery", 0))
         else:
-            receipt_lines.append("Delivery".ljust(28) + f"{DELIVERY_FEE:8.2f}")
+            receipt_lines.append(line("Delivery", DELIVERY_FEE))
             total += DELIVERY_FEE
     receipt_lines.append("=" * 36)
-    receipt_lines.append("Total".ljust(28) + f"{total:8.2f}")
-    receipt_lines.append("of which VAT".ljust(28) + f"{total - total / (1 + VAT_RATE):8.2f}")
+    receipt_lines.append(line("Total", total))
+    receipt_lines.append(line("of which VAT", total - total / (1 + VAT_RATE)))
     return "\n".join(receipt_lines)
 
 
