@@ -48,8 +48,12 @@ Which helped you, which got in your way, and which would you keep in your next p
 - Creating class diagrams and flowcharts using Mermaid.
 
 ### An open question
+Why would we use metric tools to measure code complexity when developers could review their own code, make adjustments and use comments to improve readability instead?
 
 ### What I think now
+I understand now that clean code is not only about making code readable, but also about keeping it simple and structured while avoiding unnecessary complexity. Metrics such as cyclomatic complexity and cognitive complexity can help identify methods that might be difficult to understand or maintain.
+
+Using metrics provides an indications of which parts of code might need to be simplified or rewritten, which can save time when reviewing larger codebases. I would also argue that metrics provide a more standardized way of evaluating code, reducing the influence of individual developer's subjective opinions about what makes code good or understandable. Using metrics as a complement to the developer's own code reviews can encourage developers to work towards common standards and conventions, making code more consistent and potentially easier for other developers to understand.
 
 ## 3 Unit tests
 
