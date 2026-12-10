@@ -65,5 +65,4 @@ def price_for_one_pizza(pizza, size):
         pizza_price = pizza_price * 0.8
     elif size == "family":
         pizza_price = pizza_price * 2
-    # x = x * 1.25 for the big one, if we get bigger boxes
     return pizza_price
