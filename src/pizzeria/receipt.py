@@ -13,6 +13,8 @@ DELIVERY_FEE = 49
 
 VAT_RATE = 0.12
 
+SMALL_PIZZA_PRICE_FACTOR = 0.8
+
 
 def receipt(order, student, delivery):
     """Return the receipt for an order, as text."""
@@ -72,7 +74,7 @@ def price_for_one_pizza(pizza, size):
     else:
         raise ValueError("No such pizza: " + pizza)
     if size == "small":
-        pizza_price = pizza_price * 0.8
+        pizza_price = pizza_price * SMALL_PIZZA_PRICE_FACTOR
     elif size == "family":
         pizza_price = pizza_price * 2
     return pizza_price
