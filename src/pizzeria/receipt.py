@@ -28,8 +28,9 @@ def receipt(order, student, delivery):
 
     receipt_lines.append("-" * 36)
     receipt_lines.append("Subtotal".ljust(28) + f"{subtotal:8.2f}")
-    # 10 % off for students and seniors
     discounted_total = subtotal
+
+    # 10 % off for students
     if student and discounted_total > 0:
         discount = discounted_total * 0.1
         receipt_lines.append("Student discount".ljust(28) + f"{-discount:8.2f}")
