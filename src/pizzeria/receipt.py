@@ -13,7 +13,15 @@ DELIVERY_FEE = 49
 
 VAT_RATE = 0.12
 
-SMALL_PIZZA_PRICE_FACTOR = 0.8
+MENU = {
+    "margherita": 85,
+    "vesuvio": 95,
+    "funghi": 95,
+    "capricciosa": 105,
+    "quattro stagioni": 115,
+}
+
+SIZE_FACTORS = {"small": 0.8, "family": 2}
 
 
 def line(text, amount):
@@ -66,18 +74,12 @@ def receipt(order, student, delivery):
 
 def price_for_one_pizza(pizza, size):
     """Return the price of a pizza."""
-    if pizza == "margherita":
-        pizza_price = 85
-    elif pizza == "vesuvio" or pizza == "funghi":
-        pizza_price = 95
-    elif pizza == "capricciosa":
-        pizza_price = 105
-    elif pizza == "quattro stagioni":
-        pizza_price = 115
-    else:
+    pizza_price = MENU.get(pizza)
+
+    if pizza_price is None:
         raise ValueError("No such pizza: " + pizza)
-    if size == "small":
-        pizza_price = pizza_price * SMALL_PIZZA_PRICE_FACTOR
-    elif size == "family":
-        pizza_price = pizza_price * 2
+
+    size_factor = SIZE_FACTORS.get(size, 1)
+    pizza_price = pizza_price * size_factor
+
     return pizza_price
