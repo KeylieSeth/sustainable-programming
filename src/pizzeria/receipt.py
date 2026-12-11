@@ -44,6 +44,15 @@ def price_for_extras(extras, size):
     return extras_price
 
 
+def calculate_discount(student, subtotal):
+    discount = 0
+
+    if student and subtotal > 0:
+        discount = subtotal * DISCOUNT_PERCENTAGE
+
+    return discount
+
+
 def receipt(order, student, delivery):
     """Return the receipt for an order, as text."""
     receipt_lines = []
@@ -60,15 +69,15 @@ def receipt(order, student, delivery):
 
     receipt_lines.append("-" * 36)
     receipt_lines.append(line("Subtotal", subtotal))
-    discounted_total = subtotal
 
     # 10 % off for students
-    if student and discounted_total > 0:
-        discount = discounted_total * DISCOUNT_PERCENTAGE
-        receipt_lines.append(line("Student discount", -discount))
-        discounted_total -= discount
+    discount_sum = calculate_discount(student, subtotal)
 
-    total = discounted_total
+    if discount_sum != 0:
+        receipt_lines.append(line("Student discount", -discount_sum))
+
+    total = subtotal - discount_sum
+
     if delivery:
         if total >= FREE_DELIVERY_FROM:
             receipt_lines.append(line("Delivery", 0))
