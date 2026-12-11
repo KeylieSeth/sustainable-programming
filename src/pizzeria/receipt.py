@@ -64,6 +64,16 @@ def calculate_vat(total):
     return total - total / (1 + VAT_RATE)
 
 
+def format_pizza_receipt_lines(size, pizza, pizza_price, extras):
+    pizza_line = []
+    pizza_line.append(line(size.capitalize() + " " + pizza, pizza_price))
+
+    if len(extras) > 0:
+        pizza_line.append("  + " + ", ".join(extras))
+
+    return pizza_line
+
+
 def receipt(order, student, delivery):
     """Return the receipt for an order, as text."""
     receipt_lines = []
@@ -72,10 +82,10 @@ def receipt(order, student, delivery):
     for pizza, size, extras in order:
         pizza_price = price_for_one_pizza(pizza, size)
         extras_price = price_for_extras(extras, size)
+        total_pizza_price = pizza_price + extras_price
 
-        receipt_lines.append(line(size.capitalize() + " " + pizza, pizza_price + extras_price))
-        if len(extras) > 0:
-            receipt_lines.append("  + " + ", ".join(extras))
+        receipt_lines.extend(format_pizza_receipt_lines(size, pizza, total_pizza_price, extras))
+
         subtotal += pizza_price + extras_price
 
     receipt_lines.append("-" * 36)
