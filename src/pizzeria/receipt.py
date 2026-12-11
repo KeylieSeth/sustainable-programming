@@ -60,6 +60,10 @@ def calculate_delivery_fee(total):
     return delivery_cost
 
 
+def calculate_vat(total):
+    return total - total / (1 + VAT_RATE)
+
+
 def receipt(order, student, delivery):
     """Return the receipt for an order, as text."""
     receipt_lines = []
@@ -97,7 +101,7 @@ def receipt(order, student, delivery):
 
     receipt_lines.append("=" * 36)
     receipt_lines.append(line("Total", total))
-    receipt_lines.append(line("of which VAT", total - total / (1 + VAT_RATE)))
+    receipt_lines.append(line("of which VAT", calculate_vat(total)))
     return "\n".join(receipt_lines)
 
 
