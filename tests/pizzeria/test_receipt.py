@@ -161,3 +161,17 @@ def test_the_total_includes_12_percent_vat():
 
     assert line("Total", 190) in text
     assert line("of which VAT", 190 - 190 / 1.12) in text
+
+
+def test_medium_pizza_give_no_extra_cost():
+    order = [("margherita", "medium", [])]
+    text = receipt(order, student=False, delivery=False)
+
+    assert line("Total", 85) in text
+
+
+def test_capitalised_small_has_regular_price():
+    order = [("margherita", "Small", [])]
+    text = receipt(order, student=False, delivery=False)
+
+    assert line("Total", 85) in text
