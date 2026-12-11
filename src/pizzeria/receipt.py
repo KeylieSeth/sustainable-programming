@@ -29,6 +29,21 @@ def line(text, amount):
     return text.ljust(28) + f"{amount:8.2f}"
 
 
+def price_for_extras(extras, size):
+    extras_price = 0
+
+    for extra in extras:
+        if extra == "prosciutto" or extra == "bufala":
+            extras_price += EXTRA_PROSCIUTTO_BUFALA
+        else:
+            extras_price += EXTRA_INGREDIENTS
+
+    if size == "family":
+        extras_price = extras_price * 2
+
+    return extras_price
+
+
 def receipt(order, student, delivery):
     """Return the receipt for an order, as text."""
     receipt_lines = []
@@ -36,14 +51,8 @@ def receipt(order, student, delivery):
 
     for pizza, size, extras in order:
         pizza_price = price_for_one_pizza(pizza, size)
-        extras_price = 0
-        for extra in extras:
-            if extra == "prosciutto" or extra == "bufala":
-                extras_price += EXTRA_PROSCIUTTO_BUFALA
-            else:
-                extras_price += EXTRA_INGREDIENTS
-        if size == "family":
-            extras_price = extras_price * 2
+        extras_price = price_for_extras(extras, size)
+
         receipt_lines.append(line(size.capitalize() + " " + pizza, pizza_price + extras_price))
         if len(extras) > 0:
             receipt_lines.append("  + " + ", ".join(extras))
