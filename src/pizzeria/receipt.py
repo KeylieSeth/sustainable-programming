@@ -53,6 +53,13 @@ def calculate_discount(student, subtotal):
     return discount
 
 
+def calculate_delivery_fee(total):
+
+    delivery_cost = 0 if total >= FREE_DELIVERY_FROM else DELIVERY_FEE
+
+    return delivery_cost
+
+
 def receipt(order, student, delivery):
     """Return the receipt for an order, as text."""
     receipt_lines = []
@@ -79,11 +86,15 @@ def receipt(order, student, delivery):
     total = subtotal - discount_sum
 
     if delivery:
-        if total >= FREE_DELIVERY_FROM:
+        delivery_price = calculate_delivery_fee(total)
+
+        total += delivery_price
+
+        if delivery_price == 0:
             receipt_lines.append(line("Delivery", 0))
         else:
             receipt_lines.append(line("Delivery", DELIVERY_FEE))
-            total += DELIVERY_FEE
+
     receipt_lines.append("=" * 36)
     receipt_lines.append(line("Total", total))
     receipt_lines.append(line("of which VAT", total - total / (1 + VAT_RATE)))
