@@ -126,10 +126,22 @@ One could argue that characterisation tests are unnecessary when unit tests cove
 <!-- Names, functions, structure, smells and refactorings: the code you made cleaner, and the rules you broke. -->
 
 ### What I did
+- Identified code smells in [receipt.py](../clean-code/src/pizzeria/receipt.py) based on Kent Beck and Martin Fowler's *Refactoring: Improving the Design of Existing Code (1999)*
+- Applied appropriate refactoring techniques to remove each smell, for example:
+    - Renamed variables to prevent mysterious names in [`a22db00`](https://github.com/KeylieSeth/sustainable-programming/commit/a22db00)
+    - Replaced magic literals with named constants to avoid using magic numbers, in commits [`8eeae75`](https://github.com/KeylieSeth/sustainable-programming/commit/8eeae75) - [`1497707`](https://github.com/KeylieSeth/sustainable-programming/commit/1497707)
+    - Replaced Conditional statements with a Lookup Table in [`88a682d`](https://github.com/KeylieSeth/sustainable-programming/commit/88a682d)
+    - Broke down the long `receipt()` function by extracting calculations into separate functions, each with a clearer responsibility (for example [`7862240`](https://github.com/KeylieSeth/sustainable-programming/commit/7862240))
 
 ### An open question
+If we already have established principles and techniques for writing clean code, why don't we apply them from the beginning instead of having to go back and refactor our code later?
 
 ### What I think now
+A lot of programming involves subjective decisions, and there is not always one correct way to solve a problem. Refactoring provides general guidelines for making code more understandable and readable. By identifying predefined code smells and applying appropriate refactoring techniques, we get a structured approach to improving code quality and making code easier to maintain.
+
+One could ask why refactoring exists in the first place and why we do not simply write good code from the beginning. I would argue that many of the techniques used to write clean code come with experience. Factors such as time pressure and our understanding of the problem also influence our ability to write clean code from the start.
+
+It is unrealistic to expect perfectly structured code from the beginning. Instead, refactoring provides us with tools to continuously improve our code in a structured way by identifying imperfections and applying techniques to reduce them.
 
 ## 7 Metrics
 
